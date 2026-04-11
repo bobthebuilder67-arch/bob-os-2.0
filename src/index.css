@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cantarell:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 12%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 16%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 16%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 190 70% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 16% 22%;
+    --secondary-foreground: 210 20% 88%;
+
+    --muted: 220 14% 20%;
+    --muted-foreground: 215 12% 58%;
+
+    --accent: 190 70% 50%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 24%;
+    --input: 220 14% 24%;
+    --ring: 190 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Bob OS custom tokens */
+    --os-panel: 220 20% 8%;
+    --os-panel-foreground: 210 15% 80%;
+    --os-window-titlebar: 220 18% 14%;
+    --os-window-body: 220 18% 16%;
+    --os-terminal-bg: 220 25% 6%;
+    --os-terminal-text: 140 70% 65%;
+    --os-login-overlay: 220 30% 8%;
+    --os-desktop-gradient-from: 220 40% 12%;
+    --os-desktop-gradient-to: 260 30% 18%;
+
+    --sidebar-background: 220 18% 14%;
+    --sidebar-foreground: 210 15% 80%;
+    --sidebar-primary: 190 70% 50%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 16% 22%;
+    --sidebar-accent-foreground: 210 20% 88%;
+    --sidebar-border: 220 14% 24%;
+    --sidebar-ring: 190 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cantarell', sans-serif;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .os-panel {
+    background: hsl(var(--os-panel));
+    color: hsl(var(--os-panel-foreground));
+  }
+
+  .os-window-titlebar {
+    background: hsl(var(--os-window-titlebar));
+  }
+
+  .os-window-body {
+    background: hsl(var(--os-window-body));
+  }
+
+  .os-terminal {
+    background: hsl(var(--os-terminal-bg));
+    color: hsl(var(--os-terminal-text));
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .os-login-overlay {
+    background: hsl(var(--os-login-overlay) / 0.85);
+  }
+
+  .os-desktop-bg {
+    background: linear-gradient(135deg, hsl(var(--os-desktop-gradient-from)), hsl(var(--os-desktop-gradient-to)));
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
