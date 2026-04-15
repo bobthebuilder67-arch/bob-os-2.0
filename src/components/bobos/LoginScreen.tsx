@@ -10,7 +10,7 @@ interface LoginScreenProps {
   onLogin: () => void;
 }
 
-const PASSWORD = "bobos123";
+const PASSWORD = import.meta.env.VITE_LOGIN_PASSWORD || "bobos";
 
 export function LoginScreen({ battery, formattedTime, formattedDate, onLogin }: LoginScreenProps) {
   const [password, setPassword] = useState("");
@@ -69,7 +69,7 @@ export function LoginScreen({ battery, formattedTime, formattedDate, onLogin }: 
             <p className="text-destructive text-xs text-center">{error}</p>
           )}
         </form>
-        <p className="text-xs text-muted-foreground mt-2">Password: bobos123</p>
+        <p className="text-xs text-muted-foreground mt-2">Enter your password to log in</p>
       </div>
     </div>
   );

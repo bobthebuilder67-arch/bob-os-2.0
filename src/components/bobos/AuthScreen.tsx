@@ -30,6 +30,7 @@ export function AuthScreen({ battery, formattedTime, formattedDate, onSignIn, on
       if (err) setError(err.message);
     } else {
       if (!username.trim()) { setError("Username is required"); setLoading(false); return; }
+      if (password.length < 8) { setError("Password must be at least 8 characters"); setLoading(false); return; }
       const { error: err } = await onSignUp(email, password, username);
       if (err) setError(err.message);
       else setSuccess("Check your email to confirm your account, or sign in if auto-confirm is enabled.");
