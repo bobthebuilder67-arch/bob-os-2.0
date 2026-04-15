@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 import type { User } from "@supabase/supabase-js";
 
 interface UserSettings {
@@ -18,6 +19,7 @@ export function useUserSettings(user: User | null) {
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
   const [loaded, setLoaded] = useState(false);
   const saveTimeout = useRef<ReturnType<typeof setTimeout>>();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (!user) { setLoaded(false); return; }
@@ -54,13 +56,21 @@ export function useUserSettings(user: User | null) {
                 preferences: next.preferences as unknown as import("@/integrations/supabase/types").Json,
               })
               .eq("user_id", user.id)
-              .then(() => {});
+              .then(({ error }) => {
+                if (error) {
+                  toast({
+                    title: "Settings save failed",
+                    description: error.message,
+                    variant: "destructive",
+                  });
+                }
+              });
           }, 1000);
         }
         return next;
       });
     },
-    [user]
+    [user, toast]
   );
 
   return { settings, updateSettings, loaded };
