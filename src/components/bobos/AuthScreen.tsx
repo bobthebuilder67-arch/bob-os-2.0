@@ -10,6 +10,26 @@ interface AuthScreenProps {
   onSignUp: (email: string, password: string, username: string) => Promise<{ error: Error | null }>;
 }
 
+function getSafeErrorMessage(err: Error): string {
+  const msg = err.message.toLowerCase();
+  if (msg.includes("invalid login") || msg.includes("invalid email or password")) {
+    return "Invalid email or password.";
+  }
+  if (msg.includes("email not confirmed")) {
+    return "Please confirm your email before signing in.";
+  }
+  if (msg.includes("already registered") || msg.includes("already been registered")) {
+    return "Unable to create account. Please try a different email or sign in.";
+  }
+  if (msg.includes("password") && (msg.includes("short") || msg.includes("least"))) {
+    return "Password must be at least 8 characters.";
+  }
+  if (msg.includes("rate limit") || msg.includes("too many")) {
+    return "Too many attempts. Please try again later.";
+  }
+  return "Something went wrong. Please try again.";
+}
+
 export function AuthScreen({ battery, formattedTime, formattedDate, onSignIn, onSignUp }: AuthScreenProps) {
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
@@ -27,11 +47,12 @@ export function AuthScreen({ battery, formattedTime, formattedDate, onSignIn, on
 
     if (mode === "login") {
       const { error: err } = await onSignIn(email, password);
-      if (err) setError(err.message);
+      if (err) setError(getSafeErrorMessage(err));
     } else {
       if (!username.trim()) { setError("Username is required"); setLoading(false); return; }
+      if (password.length < 8) { setError("Password must be at least 8 characters."); setLoading(false); return; }
       const { error: err } = await onSignUp(email, password, username);
-      if (err) setError(err.message);
+      if (err) setError(getSafeErrorMessage(err));
       else setSuccess("Check your email to confirm your account, or sign in if auto-confirm is enabled.");
     }
     setLoading(false);
