@@ -11,6 +11,11 @@ function isUrl(text: string): boolean {
   return /^(https?:\/\/|bobos:\/\/)/.test(text) || /^[a-z0-9-]+\.[a-z]{2,}/i.test(text);
 }
 
+function isDangerousUrl(url: string): boolean {
+  const trimmed = url.trim().toLowerCase();
+  return trimmed.startsWith("javascript:") || trimmed.startsWith("data:");
+}
+
 function getGoogleSearchUrl(query: string): string {
   return `https://www.google.com/search?igu=1&q=${encodeURIComponent(query)}`;
 }
@@ -67,6 +72,8 @@ export function BobBrowser() {
   const isInternal = currentTab?.url.startsWith("bobos://");
 
   const navigate = (url: string) => {
+    if (isDangerousUrl(url)) return;
+
     let finalUrl = url;
     let title = url;
 
@@ -174,7 +181,7 @@ export function BobBrowser() {
           <iframe
             src={currentTab.url}
             className="w-full h-full border-0"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            sandbox="allow-scripts allow-forms allow-popups"
             title="Bob Browser"
           />
         )}
